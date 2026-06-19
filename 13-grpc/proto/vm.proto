@@ -1,0 +1,41 @@
+// 13-grpc: the SAME VM API, but over gRPC instead of REST.
+//
+// gRPC = Protocol Buffers (a binary, schema-first wire format) over HTTP/2. You
+// define the service + messages ONCE here, then a code generator produces typed
+// server stubs and client code for EVERY language. That contract-first, polyglot
+// story is exactly why gRPC dominates internal service-to-service calls.
+//
+// Compare to REST: no hand-written JSON (de)serialization, no guessing field types,
+// strict versioned schema, smaller/faster payloads. The trade-off is it's not
+// browser-friendly without a proxy and not human-readable on the wire.
+syntax = "proto3";
+
+package vm;
+
+// option go_package tells protoc-gen-go where the generated Go package lives.
+option go_package = "github.com/eckzs/apitypes/13-grpc/go/vmpb";
+// option csharp_namespace controls the generated C# namespace.
+option csharp_namespace = "ApiTypes.Grpc";
+
+// The service: a set of RPC methods, each with one request and one response type.
+service VMService {
+  rpc CreateVM(CreateVMRequest) returns (VM);
+  rpc GetVM(GetVMRequest) returns (VM);
+}
+
+// Messages. Each field has a type, a name, and a unique FIELD NUMBER — the number,
+// not the name, is what's encoded on the wire, so it must never change once shipped.
+message VM {
+  string id = 1;
+  string name = 2;
+  int32 vcpus = 3;
+}
+
+message CreateVMRequest {
+  string name = 1;
+  int32 vcpus = 2;
+}
+
+message GetVMRequest {
+  string id = 1;
+}

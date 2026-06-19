@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(py --version)",
+      "Bash(dotnet --version)",
+      "Bash(dotnet build *)",
+      "Bash(go mod *)",
+      "Bash(go build *)",
+      "Bash(go vet *)",
+      "Bash(python -m py_compile 02-persistence/python/raw/main.py)",
+      "Bash(python -m py_compile 02-persistence/python/orm/main.py)",
+      "Bash(go get *)",
+      "WebSearch"
+    ]
+  }
+}

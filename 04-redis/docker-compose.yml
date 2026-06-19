@@ -1,0 +1,11 @@
+# Redis for the 04-redis examples (Go/Python/C# all connect to localhost:6379).
+#
+#   docker compose -f 04-redis/docker-compose.yml up -d
+#
+# Optional: `docker compose ... exec redis redis-cli monitor` to watch the
+# GET/SET commands your app issues in real time.
+services:
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"

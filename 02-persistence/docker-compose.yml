@@ -1,0 +1,32 @@
+# Postgres for every example in 02-persistence. One command for all 6 apps:
+#
+#   docker compose -f 02-persistence/docker-compose.yml up -d
+#
+# It auto-runs db/schema.sql on first boot (anything in /docker-entrypoint-initdb.d
+# runs once, when the data volume is empty). To re-run the schema from scratch:
+#   docker compose -f 02-persistence/docker-compose.yml down -v   # -v wipes the volume
+#
+# Every app connects with this same URL (exported as DATABASE_URL, see each main):
+#   postgres://api:secret@localhost:5432/apitypes
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: api
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: apitypes
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+      - pgdata:/var/lib/postgresql/data
+    # Healthcheck so `docker compose up --wait` only returns once Postgres accepts
+    # connections (avoids the classic "connection refused" on a cold start).
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U api -d apitypes"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  pgdata:

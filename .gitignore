@@ -1,0 +1,47 @@
+# ---- Binaries / compiled output ----
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Go
+go.exe
+/bin/
+/dist/
+vendor/
+
+# .NET / C#
+bin/
+obj/
+*.user
+*.suo
+[Bb]uild/
+[Dd]ebug/
+[Rr]elease/
+
+# ---- Secrets / config ----
+.env
+.env.*
+!.env.example
+*.local
+
+# ---- Databases ----
+*.db
+*.sqlite
+*.sqlite3
+
+# ---- IDE / editor ----
+.idea/
+.vs/
+.vscode/
+*.swp
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
+
+# ---- Logs ----
+*.log

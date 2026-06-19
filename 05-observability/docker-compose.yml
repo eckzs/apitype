@@ -1,0 +1,33 @@
+# Prometheus + Grafana, pre-wired. Start your app on the host (:8080) first, then:
+#
+#   docker compose -f 05-observability/docker-compose.yml up -d
+#
+#   Prometheus UI : http://localhost:9090  (try the expression: http_requests_total)
+#   Grafana       : http://localhost:3000  (anonymous admin; Prometheus already added)
+#
+# Generate some traffic (curl localhost:8080/ping a few times) and watch the
+# counters move. A starter PromQL for p95 latency:
+#   histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[1m])) by (le))
+services:
+  prometheus:
+    image: prom/prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    # Lets the container resolve the host (where your app runs) on Linux.
+    # On Docker Desktop (Mac/Windows) host.docker.internal already works.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  grafana:
+    image: grafana/grafana
+    ports:
+      - "3000:3000"
+    environment:
+      # No login screen for local learning: open as admin automatically.
+      - GF_AUTH_ANONYMOUS_ENABLED=true
+      - GF_AUTH_ANONYMOUS_ORG_ROLE=Admin
+      - GF_AUTH_DISABLE_LOGIN_FORM=true
+    volumes:
+      - ./grafana-datasource.yml:/etc/grafana/provisioning/datasources/ds.yml:ro

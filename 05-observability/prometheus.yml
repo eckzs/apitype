@@ -1,0 +1,11 @@
+# Prometheus scrape config. Prometheus PULLS /metrics from your app every 5s.
+# The app runs on your host (go run / dotnet run / uvicorn on :8080), while
+# Prometheus runs in a container, so it reaches the host via host.docker.internal
+# (mapped in docker-compose.yml).
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: apitypes
+    static_configs:
+      - targets: ["host.docker.internal:8080"]
